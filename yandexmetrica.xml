@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_YANDEXMETRICA</name>
+    <author>joomla.center</author>
+    <creationDate>September 2026</creationDate>
+    <copyright>(C) 2026 joomla.center</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>info@joomla.center</authorEmail>
+    <authorUrl>https://joomla.center</authorUrl>
+    <version>1.0.5</version>
+    <description>PLG_SYSTEM_YANDEXMETRICA_XML_DESCRIPTION</description>
+    <namespace path="src">JoomlaCenter\Plugin\System\YandexMetrica</namespace>
+
+    <files>
+        <folder plugin="yandexmetrica">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_system_yandexmetrica.ini</language>
+        <language tag="en-GB">en-GB/plg_system_yandexmetrica.sys.ini</language>
+        <language tag="ru-RU">ru-RU/plg_system_yandexmetrica.ini</language>
+        <language tag="ru-RU">ru-RU/plg_system_yandexmetrica.sys.ini</language>
+    </languages>
+
+    <scriptfile>script.php</scriptfile>
+
+    <config>
+        <fields name="params" addfieldprefix="JoomlaCenter\Plugin\System\YandexMetrica\Field">
+            <fieldset name="basic" label="PLG_SYSTEM_YANDEXMETRICA_FIELDSET_COUNTER">
+                <field
+                    name="counter_id"
+                    type="CounterId"
+                    label="PLG_SYSTEM_YANDEXMETRICA_COUNTER_ID_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_COUNTER_ID_DESC"
+                    required="true"
+                    filter="integer"
+                    inputmode="numeric"
+                    size="20"
+                />
+
+                <field
+                    name="webvisor"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_WEBVISOR_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_WEBVISOR_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="clickmap"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_CLICKMAP_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_CLICKMAP_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="track_links"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_TRACK_LINKS_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_TRACK_LINKS_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="accurate_track_bounce"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_ACCURATE_BOUNCE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_ACCURATE_BOUNCE_DESC"
+                    default="true"
+                    filter="cmd"
+                >
+                    <option value="true">PLG_SYSTEM_YANDEXMETRICA_OPTION_ENABLED_15S</option>
+                    <option value="false">JDISABLED</option>
+                    <option value="custom">PLG_SYSTEM_YANDEXMETRICA_OPTION_CUSTOM</option>
+                </field>
+
+                <field
+                    name="accurate_track_bounce_ms"
+                    type="number"
+                    label="PLG_SYSTEM_YANDEXMETRICA_ACCURATE_BOUNCE_MS_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_ACCURATE_BOUNCE_MS_DESC"
+                    default="15000"
+                    min="1"
+                    step="1"
+                    filter="integer"
+                    showon="accurate_track_bounce:custom"
+                />
+
+                <field
+                    name="track_hash"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_TRACK_HASH_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_TRACK_HASH_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="send_title"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_SEND_TITLE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_SEND_TITLE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="one_line"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_ONE_LINE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_ONE_LINE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1" class="form-control-success">JYES</option>
+                </field>
+
+                <field
+                    name="counter_code_preview"
+                    type="CounterCode"
+                    label="PLG_SYSTEM_YANDEXMETRICA_COUNTER_CODE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_COUNTER_CODE_DESC"
+                />
+            </fieldset>
+
+            <fieldset name="informer" label="PLG_SYSTEM_YANDEXMETRICA_FIELDSET_INFORMER">
+                <field
+                    name="informer_note"
+                    type="note"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_NOTE_DESC"
+                    class="alert alert-info"
+                />
+
+                <field
+                    name="informer_enabled"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ENABLED_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ENABLED_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="informer_position"
+                    type="InformerPosition"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_POSITION_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_POSITION_DESC"
+                    client="site"
+                    maxlength="50"
+                    filter="cmd"
+                    showon="informer_enabled:1"
+                />
+
+                <field
+                    name="informer_order"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ORDER_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ORDER_DESC"
+                    default="end"
+                    filter="cmd"
+                    showon="informer_enabled:1"
+                >
+                    <option value="start">PLG_SYSTEM_YANDEXMETRICA_INFORMER_ORDER_START</option>
+                    <option value="end">PLG_SYSTEM_YANDEXMETRICA_INFORMER_ORDER_END</option>
+                </field>
+
+                <field
+                    name="informer_type"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_TYPE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_TYPE_DESC"
+                    default="ext"
+                    filter="cmd"
+                >
+                    <option value="simple">PLG_SYSTEM_YANDEXMETRICA_INFORMER_TYPE_SIMPLE</option>
+                    <option value="ext">PLG_SYSTEM_YANDEXMETRICA_INFORMER_TYPE_EXTENDED</option>
+                </field>
+
+                <field
+                    name="informer_size"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_SIZE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_SIZE_DESC"
+                    default="3"
+                    filter="integer"
+                >
+                    <option value="1">80 × 15</option>
+                    <option value="2">80 × 31</option>
+                    <option value="3">88 × 31</option>
+                </field>
+
+                <field
+                    name="informer_indicator"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_INDICATOR_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_INDICATOR_DESC"
+                    default="pageviews"
+                    filter="cmd"
+                >
+                    <option value="pageviews">PLG_SYSTEM_YANDEXMETRICA_INFORMER_INDICATOR_PAGEVIEWS</option>
+                    <option value="visits">PLG_SYSTEM_YANDEXMETRICA_INFORMER_INDICATOR_VISITS</option>
+                    <option value="uniques">PLG_SYSTEM_YANDEXMETRICA_INFORMER_INDICATOR_UNIQUES</option>
+                </field>
+
+                <field
+                    name="informer_color_start"
+                    type="color"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_START_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_START_DESC"
+                    default="#ffffff"
+                    format="hex"
+                    filter="string"
+                />
+
+                <field
+                    name="informer_color_start_opacity"
+                    type="range"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_START_OPACITY_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_START_OPACITY_DESC"
+                    default="100"
+                    min="0"
+                    max="100"
+                    step="1"
+                    filter="integer"
+                />
+
+                <field
+                    name="informer_color_end"
+                    type="color"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_END_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_END_DESC"
+                    default="#efefef"
+                    format="hex"
+                    filter="string"
+                />
+
+                <field
+                    name="informer_color_end_opacity"
+                    type="range"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_END_OPACITY_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_COLOR_END_OPACITY_DESC"
+                    default="100"
+                    min="0"
+                    max="100"
+                    step="1"
+                    filter="integer"
+                />
+
+                <field
+                    name="informer_text_color"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_TEXT_COLOR_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_TEXT_COLOR_DESC"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">PLG_SYSTEM_YANDEXMETRICA_COLOR_BLACK</option>
+                    <option value="1">PLG_SYSTEM_YANDEXMETRICA_COLOR_WHITE</option>
+                </field>
+
+                <field
+                    name="informer_arrow_color"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ARROW_COLOR_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ARROW_COLOR_DESC"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">PLG_SYSTEM_YANDEXMETRICA_COLOR_BLACK</option>
+                    <option value="1">PLG_SYSTEM_YANDEXMETRICA_COLOR_PURPLE</option>
+                </field>
+
+                <field
+                    name="informer_language"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_LANGUAGE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_LANGUAGE_DESC"
+                    default="auto"
+                    filter="cmd"
+                >
+                    <option value="auto">PLG_SYSTEM_YANDEXMETRICA_INFORMER_LANGUAGE_AUTO</option>
+                    <option value="ru">PLG_SYSTEM_YANDEXMETRICA_INFORMER_LANGUAGE_RU</option>
+                    <option value="en">PLG_SYSTEM_YANDEXMETRICA_INFORMER_LANGUAGE_EN</option>
+                </field>
+
+                <field
+                    name="informer_one_line"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ONE_LINE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_ONE_LINE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="informer_preview"
+                    type="InformerPreview"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_PREVIEW_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_PREVIEW_DESC"
+                />
+
+                <field
+                    name="informer_code_preview"
+                    type="InformerCode"
+                    label="PLG_SYSTEM_YANDEXMETRICA_INFORMER_CODE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_INFORMER_CODE_DESC"
+                />
+            </fieldset>
+
+            <fieldset name="advanced" label="PLG_SYSTEM_YANDEXMETRICA_FIELDSET_ADVANCED">
+                <field
+                    name="ecommerce"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_ECOMMERCE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_ECOMMERCE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="ecommerce_layer"
+                    type="text"
+                    label="PLG_SYSTEM_YANDEXMETRICA_ECOMMERCE_LAYER_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_ECOMMERCE_LAYER_DESC"
+                    default="dataLayer"
+                    filter="cmd"
+                    showon="ecommerce:1"
+                />
+
+                <field
+                    name="ip_address_mode"
+                    type="list"
+                    label="PLG_SYSTEM_YANDEXMETRICA_IP_ADDRESS_MODE_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_IP_ADDRESS_MODE_DESC"
+                    default="none"
+                    filter="cmd"
+                >
+                    <option value="none">PLG_SYSTEM_YANDEXMETRICA_IP_ADDRESS_MODE_NONE</option>
+                    <option value="full">PLG_SYSTEM_YANDEXMETRICA_IP_ADDRESS_MODE_FULL</option>
+                    <option value="masked">PLG_SYSTEM_YANDEXMETRICA_IP_ADDRESS_MODE_MASKED</option>
+                </field>
+                <field
+                    name="ssr"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_SSR_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_SSR_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="defer"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_DEFER_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_DEFER_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="trigger_event"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_TRIGGER_EVENT_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_TRIGGER_EVENT_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="child_iframe"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_CHILD_IFRAME_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_CHILD_IFRAME_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="trusted_domains"
+                    type="textarea"
+                    label="PLG_SYSTEM_YANDEXMETRICA_TRUSTED_DOMAINS_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_TRUSTED_DOMAINS_DESC"
+                    rows="4"
+                    filter="raw"
+                    showon="child_iframe:1"
+                />
+
+                <field
+                    name="disable_ytm"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_DISABLE_YTM_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_DISABLE_YTM_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="0"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="noscript"
+                    type="radio"
+                    label="PLG_SYSTEM_YANDEXMETRICA_NOSCRIPT_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_NOSCRIPT_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="exclude_user_groups"
+                    type="usergrouplist"
+                    label="PLG_SYSTEM_YANDEXMETRICA_EXCLUDE_GROUPS_LABEL"
+                    description="PLG_SYSTEM_YANDEXMETRICA_EXCLUDE_GROUPS_DESC"
+                    multiple="true"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
